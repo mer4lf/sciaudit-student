@@ -15,3 +15,4 @@ logs/*.json
 logs/*.jsonl
 outputs/*.json
 outputs/*.jsonl
+sources/*.pdf

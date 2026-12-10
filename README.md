@@ -1,51 +1,77 @@
-# SciAudit Student — шаблон для разметки научных статей
+# SciAudit Student: проект по двум статьям
 
-Этот репозиторий содержит **структуру файлов, JSON-схемы и синтетические примеры**, но **не содержит готового кода**. Все `.py` (включая `run.py` и `scripts/*.py`) специально созданы пустыми. Реализация — ваша задача.
+Основа проекта — официальный [шаблон](https://github.com/mcpushka/project-repo). Выбраны публикации из выданного списка: SCORE (позиция 49) и Flaw or Artifact? (позиция 50). Полные библиографические данные, DOI и ссылки на PDF находятся в `data/submission/paper_sources.jsonl`. Публикации ACL Anthology с 2016 года распространяются по CC BY 4.0; при использовании сохраняйте ссылки на авторов и издателя.
 
-## Задача
+Формат работы индивидуальный, согласован с преподавателем. Единственный участник — Ожиганов Иван. Независимую проверку другим студентом нельзя заявлять как выполненную; исключение описано в отчёте.
 
-Для каждого научного утверждения (`claim`) получить **полный текст статьи** и самостоятельно найти подтверждающие, ограничивающие или опровергающие фрагменты (`evidence`). Затем определить один из вердиктов `warranted`, `overclaimed`, `contradicted`, `insufficient`, обосновать его и сохранить ответ в JSONL.
+## Что готово
 
-Сравните независимую ручную разметку, **один вызов обычной LLM** и ваш **многошаговый агент**. Для ответов LLM и агента сохраняйте неизменённую и исправленную человеком версии. Итоговую разметку независимым образом проверяет другой студент. Отдельно исследуйте устойчивость агента при смыслосохраняющих изменениях входа.
+- `data/papers/`: полный доступный текст двух статей с ID каждого извлечённого блока (257 и 352 блока).
+- `data/submission/inputs.jsonl`: 12 содержательных утверждений, шесть на статью, без подсказок о вердиктах и evidence.
+- `run.py` и `src/`: один вызов модели для baseline и отдельные этапы анализа, BM25-поиска, проверки и self-check у агента. Используется локальная Qwen через LM Studio.
+- `scripts/`: извлечение текста, подготовка входов, проверка схем и ссылок, подсчёт метрик и подготовка 16 вариантов для эксперимента на устойчивость.
+- `reports/report.md`: методика, статус и ограничения.
 
-## Что заполнять
+В `data/submission/manual.jsonl` находится черновая разметка 12 утверждений, подготовленная ИИ по тексту статей по просьбе Ивана. Это **не независимая ручная разметка студента**: `annotator_id` равен `ai_assistant`, `human_minutes` равен 0, статус `draft`. Перед использованием как проверенной разметки Иван должен сам сверить каждый вывод с PDF и записать фактическое время своей проверки. Ответы облачной модели и их человеческая проверка пока не получены. `reviews.jsonl` остаётся пустым в рамках согласованного индивидуального формата.
 
-- `src/paper_loader.py` — загрузка статьи, представленной полным набором текстовых и табличных блоков.
-- `src/retrieval.py` — самостоятельный поиск релевантных блоков статьи, **без готового evidence на входе**.
-- `src/baseline.py` — один вызов LLM с полной статьёй и `claim`.
-- `src/agent.py` — отдельные этапы retrieval → verdict → self-check с сохранением промежуточных результатов.
-- `src/validation.py` — контроль формата данных и существования ссылок на блоки `bid`.
-- `run.py` — единый CLI-запуск baseline/agent.
-- `scripts/validate.py`, `scripts/check_submission.py`, `scripts/score.py` — проверка данных, комплектности и метрик.
-- `requirements.txt` — зависимости ваших реализаций.
-- `reports/report.md`, `reports/contributions.md` — исследовательский отчёт и личный вклад участников.
-- `tests/` — собственные тесты команды.
-
-Все эти файлы сейчас **пустые**. Команды запуска в следующем разделе — **контракт, который нужно реализовать**, а не уже работающая программа.
-
-## Формат данных
-
-- `schemas/paper.schema.json`: статья в JSON с упорядоченными `blocks` и уникальными внутри статьи `bid`.
-- `schemas/claim_input.schema.json`: JSONL-вход `instance_id`, `paper_id`, `article_path`, `claim`. Во входе **нет** правильной метки или предварительно найденного evidence.
-- `schemas/prediction.schema.json`: результат `verdict`, `confidence`, `predicted_eids`, `issue_tags`, `rationale_short`. **`predicted_eids` содержит `bid` блоков статьи** — это сохранённое для единообразия название поля, не отдельный набор `eid`.
-- `schemas/student_annotation.schema.json`: разметка человека, исправления и согласованная версия (`supporting_eids` также содержит `bid`).
-- `schemas/review.schema.json`: независимая проверка другим участником.
-
-Формат `.jsonl`: один JSON-объект в одной строке, UTF-8. Все строки, относящиеся к одному утверждению, имеют один `instance_id`. `article_path` указывает на путь от корня проекта. Для реальных статей заполните `data/papers/`, а материалы для сдачи — `data/submission/`. Не копируйте синтетические примеры как реальные результаты.
-
-В `data/examples/` лежат синтетические (вымышленные) данные: статья, вход, ручная разметка, ответы моделей, их исправления, финальная разметка и иллюстрация проверки устойчивости. Все файлы в `data/submission/` и `data/robustness/` пока **пусты**, чтобы вы их заполняли сами.
-
-## Ожидаемые команды запуска (реализуют студенты)
+## Установка и подготовка
 
 ```bash
-python -m pip install -r requirements.txt
-python run.py --method baseline --input data/submission/inputs.jsonl --output data/submission/llm_raw.jsonl
-python run.py --method agent --input data/submission/inputs.jsonl --output data/submission/agent_raw.jsonl
-python scripts/validate.py --kind input --path data/submission/inputs.jsonl
-python scripts/check_submission.py --data-dir data/submission
-python scripts/score.py --gold data/submission/final_annotations.jsonl --pred data/submission/agent_raw.jsonl
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/prepare_papers.py
+.venv/bin/python scripts/prepare_inputs.py
+.venv/bin/python scripts/prepare_robustness.py
+.venv/bin/python scripts/validate.py --kind input --path data/submission/inputs.jsonl
+.venv/bin/python scripts/validate.py --kind paper --path data/papers/SCORE2025.json
 ```
 
-Эти команды **не будут работать до написания соответствующего Python-кода**.
+Скрипт подготовки загружает PDF из ACL Anthology в локальную папку `sources/`. PDF не добавляются в Git; при необходимости их можно скачать повторно. Проверьте таблицы и рисунки визуально в первоисточнике.
 
-Не коммитьте API-ключи, секреты и полные тексты статей без права на распространение.
+## Как сделать ручную разметку
+
+Номера блоков (`b0005` и т. п.) уже созданы скриптом при извлечении текста из PDF. Самостоятельно придумывать их или размечать границы абзацев не требуется.
+
+1. Возьмите одно утверждение из `data/submission/inputs.jsonl` и откройте соответствующий PDF в `sources/`.
+2. Найдите в PDF фрагмент, который подтверждает или опровергает утверждение. Сравните смысл и все числа, а не только похожие слова.
+3. Скопируйте несколько слов найденного фрагмента и получите номер блока:
+
+   ```bash
+   .venv/bin/python scripts/find_block.py --paper PROMPT2025 --query "systematically evaluate 7 LLMs"
+   ```
+
+   Для этого примера команда покажет `b0005`, страницу 1. Для второй статьи используйте `--paper SCORE2025`. Если точного совпадения нет, команда предложит похожие блоки; обязательно проверьте их по PDF.
+4. Сверьте уже подготовленный черновик в `data/submission/manual.jsonl` с PDF. Если изменили вердикт, ID или объяснение, исправьте строку. После собственной проверки укажите своего `annotator_id` и фактическое время работы `human_minutes`; до неё сохраняйте отметку `ai_assistant` и 0 минут.
+
+Команда только находит ID уже выбранной вами цитаты. Решение о том, подходит ли фрагмент и какой вердикт поставить, остаётся за вами.
+
+## Запуск моделей
+
+Установите и откройте LM Studio. Загрузите в нём Qwen3.5 9B (GGUF Q4_K_M), запустите локальный сервер на `127.0.0.1:1234` и загрузите модель с идентификатором `sciaudit-qwen` и контекстом 32768 токенов. Для установленной версии LM Studio это можно сделать из терминала:
+
+```bash
+LMS='/Applications/LM Studio.app/Contents/Resources/app/.webpack/lms'
+"$LMS" get qwen3.5-9b --gguf -y
+"$LMS" load qwen3.5-9b -c 32768 --identifier sciaudit-qwen -y
+"$LMS" server start -p 1234 --bind 127.0.0.1
+cp .env.example .env
+```
+
+Скрипт использует `temperature=0` и сохраняет модель и расход токенов в журнале. Для baseline и агента используется одна локальная модель. Основные запуски требуют 12 вызовов baseline и 24 вызова агента; эксперимент на устойчивость добавляет 32 вызова. Облачный ключ и оплата API не нужны.
+
+Если лимит или сеть прервали запуск, повторите ту же команду с `--resume`: уже сохранённые сырые ответы не будут перезаписаны.
+
+```bash
+.venv/bin/python run.py --method baseline --input data/submission/inputs.jsonl --output data/submission/llm_raw.jsonl
+.venv/bin/python run.py --method agent --input data/submission/inputs.jsonl --output data/submission/agent_raw.jsonl
+.venv/bin/python scripts/validate.py --kind prediction --path data/submission/agent_raw.jsonl --inputs data/submission/inputs.jsonl
+```
+
+Сырые ответы не редактируйте. После самостоятельной ручной разметки и проверки ответов моделей заполните файлы corrected и final_annotations. В `reviewer_id` указывайте `null`, если независимого проверяющего не было. Для эксперимента на устойчивость самостоятельно проверьте эквивалентность перефразирований в `data/robustness/manifest.jsonl`, честно указав, что проверка выполнена автором, после чего можно запустить агента с `data/robustness/inputs.jsonl`.
+
+```bash
+.venv/bin/python scripts/check_submission.py --data-dir data/submission --solo
+.venv/bin/python scripts/score.py --gold data/submission/final_annotations.jsonl --pred data/submission/agent_raw.jsonl
+```
+
+Проверка комплектности сейчас намеренно сообщает о незаполненных файлах. Описание индивидуального вклада заполняется Иваном по фактической работе.
