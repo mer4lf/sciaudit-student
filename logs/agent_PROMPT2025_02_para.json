@@ -1,0 +1,137 @@
+{
+  "instance_id": "PROMPT2025_02_para",
+  "analysis": {
+    "numbers": [
+      "0.30",
+      "0.92"
+    ],
+    "named_terms": [
+      "For",
+      "ARC-Challenge",
+      "LLM-as-a-Judge"
+    ],
+    "comparison": false
+  },
+  "candidates": [
+    {
+      "bid": "b0159",
+      "score": 27.4349,
+      "text": "Beyond variance in accuracy, we also assess ranking consistency across prompts (Section 2.3). On ARC-Challenge, the average Spearman rank correlation across prompts among open-source models increases from 0.30 (heuristics) to 0.92 (LLM-as-a-Judge), and further to 0.95 when proprietary models are included. On NarrativeQA, the correlation rises from 0.40 (heuristics) to 0.87 (LLM-as-a-Judge). These findings suggest that prompt sensitivity observed in prior work is largely an artifact of heuristic evaluation, not an inherent flaw of LLMs.",
+      "page": 4
+    },
+    {
+      "bid": "b0073",
+      "score": 16.7849,
+      "text": "Table 1: Average Spearman rank correlation (¯ρ) across prompt templates using heuristic vs. LLM-as-a-Judge. Results use all 7 models unless noted: * heuristic uses only 4 open-source models (parentheses show LLM-asa-Judge restricted to the same 4 models); † NarrativeQA uses LLaMA-3.1 and 3 proprietary models due to context limits; “–” indicates heuristic not applicable.",
+      "page": 3
+    },
+    {
+      "bid": "b0076",
+      "score": 15.4588,
+      "text": "der heuristic evaluation and LLM-as-a-Judge, we find that the heuristic methods exhibit significantly greater sensitivity to prompt variation (Figure 2). On ARC-Challenge, all open-source models except",
+      "page": 3
+    },
+    {
+      "bid": "b0063",
+      "score": 12.4659,
+      "text": "k K(K2−1) , where dk is the difference in rankings of the k-th model under prompts pi and pj, and K is the number of models. The rank correlation coefficient, ρ, ranges from −1 to 1, with higher values indicating stronger agreement in ranking consistency.",
+      "page": 3
+    },
+    {
+      "bid": "b0158",
+      "score": 12.1859,
+      "text": "Qwen-2 show much higher standard deviations under heuristics. For instance, Gemma-2.0 yields a deviation of 0.28, versus just 0.005 with LLM-asa-Judge. Its accuracy range spans 0.25–0.90 under heuristics, compared to only 0.17 with LLM-asa-Judge. Additionally, mean accuracy improves under LLM-as-a-Judge, suggesting heuristic methods often miss valid answers due to overly rigid extraction rules.",
+      "page": 4
+    },
+    {
+      "bid": "b0033",
+      "score": 11.0532,
+      "text": "To rigorously assess whether LLMs truly suffer from prompt sensitivity, we revisit this issue using a more robust evaluation strategy: LLMs as judges. Now widely adopted in recent benchmarks (Wei et al., 2024; Zheng et al., 2023), this approach shifts evaluation from rigid pattern-matching to semantic assessment, enabling a more reliable examination of prompt sensitivity. Compared to heuristics, LLM judges can better handle various output formats, paraphrasing, and ambiguous cases, making them more aligned with human evaluation (Liu et al., 2023; Kocmi and Federmann, 2023; Zheng et al., 2023; Wang et al., 2023). Using both heuristic methods and LLM-asa-Judge, we conduct a comprehensive evaluation of four open-source and three closed-source LLMs across 12 prompt templates (without cherrypicking) and six diverse benchmarks, including both multiple-choice and open-ended generation tasks. We discover that heuristic evaluation methods often exaggerate the prompt sensitivity of LLMs. For instance, on ARC-Challenge, the performance of Gemma-2.0 varies widely across prompts, with accuracy ranging from 0.25 to 0.90 and a high standard deviation of 0.28. In contrast, when evaluated using LLM-as-a-Judge, its accuracy varies by only 0.17 across the same set of prompt templates, with a much lower standard deviation of just 0.005. Furthermore, the Spearman rank correlation measuring model performance rankings across the four open-source models remarkedly improves from 0.31 under heuristic evaluation to 0.92 with LLM-as-a-Judge. These findings suggest that previously reported prompt sensitivity may be significantly overstated due to the limita-",
+      "page": 2
+    },
+    {
+      "bid": "b0009",
+      "score": 10.621,
+      "text": "2024; Chatterjee et al., 2024; Sclar et al., 2023). More critically, the relative rankings of LLMs can shift substantially depending on the prompt template used (Polo et al., 2024; Mizrahi et al., 2024). For example, simply changing the option format from letters (e.g., “A:”) to numbers (e.g., “(1)”) completely reverses the ranking order of four evaluated open-source models in ARC-Challenge (Clark et al., 2018).",
+      "page": 1
+    },
+    {
+      "bid": "b0167",
+      "score": 10.3527,
+      "text": "Rank Correlation 0.9621 0.9546",
+      "page": 5
+    },
+    {
+      "bid": "b0064",
+      "score": 10.3504,
+      "text": "To measure overall ranking consistency, we compute the mean Spearman’s rank correlation coefficient, denoted as ¯ρ, across all pairs of prompt templates. This mean score ¯ρ serves as a comprehensive metric for evaluating the stability of model rankings under prompt variation. A higher ¯ρ suggests that evaluations are more robust and less dependent on the specific prompt phrasing.",
+      "page": 3
+    },
+    {
+      "bid": "b0056",
+      "score": 10.1798,
+      "text": "Ranking Consistency. Beyond absolute performance, we also measure how model rankings vary across prompt templates. Given a set of K models, we rank them based on their performance under each prompt and compute pairwise Spearman’s rank correlation between all prompt pairs (Spearman, 1904). Given two templates pi and pj, and the corresponding performance vectors {Api",
+      "page": 3
+    },
+    {
+      "bid": "b0171",
+      "score": 9.0361,
+      "text": "To assess the reliability of LLM-judges, we compare them against human annotations. We recruit human annotators to manually evaluate answer correctness. For each dataset, we randomly sample 50 questions and collect answers from one model under all 12 prompt templates, yielding 600 answers per dataset-model pair. For ARC-Challenge, OpenbookQA, and GPQA Diamond, we evaluate Gemma-2; for NarrativeQA, MATH, and SimpleQA, we evaluate GPT-4.1-mini. We also report results on the combined set of all six subsets.",
+      "page": 5
+    },
+    {
+      "bid": "b0210",
+      "score": 8.5413,
+      "text": "Pullela, and Yao Qin. 2024. Nutribench: A dataset for evaluating large language models on nutrition estimation from meal descriptions. arXiv preprint arXiv:2407.12843.",
+      "page": 6
+    }
+  ],
+  "first_answer": {
+    "instance_id": "PROMPT2025_02_para",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b0159",
+      "b0033"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The claim is directly supported by the specific numbers and context in blocks b0159 and b0033."
+  },
+  "self_check": {
+    "instance_id": "PROMPT2025_02_para",
+    "verdict": "warranted",
+    "confidence": 0.98,
+    "predicted_eids": [
+      "b0159",
+      "b0033"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The claim is directly supported by the specific numbers in b0159 and b0033.",
+    "changed": false,
+    "check_note": "The audit confirms the exact numerical values and scope match the provided text."
+  },
+  "calls": [
+    {
+      "backend": "lm_studio",
+      "model": "qwen3.5-4b-mlx",
+      "response_id": "chatcmpl-wk28kbjscg84u9d2im1wj",
+      "usage": {
+        "prompt_tokens": 1748,
+        "completion_tokens": 63,
+        "total_tokens": 1811
+      },
+      "raw_output": "Verdict: warranted\nConfidence: 0.95\nEvidence IDs: b0159, b0033\nIssue tags: none\nRationale: The claim is directly supported by the specific numbers and context in blocks b0159 and b0033."
+    },
+    {
+      "backend": "lm_studio",
+      "model": "qwen3.5-4b-mlx",
+      "response_id": "chatcmpl-weho4c7a2h90j89v4w92xn5",
+      "usage": {
+        "prompt_tokens": 1971,
+        "completion_tokens": 81,
+        "total_tokens": 2052
+      },
+      "raw_output": "Verdict: warranted\nConfidence: 0.98\nEvidence IDs: b0159, b0033\nIssue tags: none\nRationale: The claim is directly supported by the specific numbers in b0159 and b0033.\nChanged: no\nAudit: The audit confirms the exact numerical values and scope match the provided text."
+    }
+  ]
+}

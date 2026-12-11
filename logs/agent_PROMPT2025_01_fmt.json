@@ -1,0 +1,133 @@
+{
+  "instance_id": "PROMPT2025_01_fmt",
+  "analysis": {
+    "numbers": [],
+    "named_terms": [
+      "The"
+    ],
+    "comparison": false
+  },
+  "candidates": [
+    {
+      "bid": "b0282",
+      "score": 10.6845,
+      "text": "For NarrativeQA, we use the following 12 prompt templates:",
+      "page": 8
+    },
+    {
+      "bid": "b0073",
+      "score": 10.4529,
+      "text": "Table 1: Average Spearman rank correlation (¯ρ) across prompt templates using heuristic vs.\nLLM-as-a-Judge.\nResults use all 7 models unless noted: * heuristic uses only 4 open-source models (parentheses show LLM-asa-Judge restricted to the same 4 models); † NarrativeQA uses LLaMA-3.1 and 3 proprietary models due to context limits; “–” indicates heuristic not applicable.",
+      "page": 3
+    },
+    {
+      "bid": "b0187",
+      "score": 10.4081,
+      "text": "Due to computational constraints, we evaluate each benchmark using only 12 prompt templates.\nHowever, we find that results are stable across scales.\nFor example, on ARC-Challenge, the ranking consistency and variance metrics using 12 prompts closely match those obtained with over 100 prompts, suggesting that our analysis is representative.",
+      "page": 6
+    },
+    {
+      "bid": "b0260",
+      "score": 9.8529,
+      "text": "For ARC-Challenge, GPQA, and OpenbookQA, we use the following 12 prompt templates:",
+      "page": 7
+    },
+    {
+      "bid": "b0176",
+      "score": 9.5226,
+      "text": "that prompt templates have minimal impact on the answer correctness.",
+      "page": 5
+    },
+    {
+      "bid": "b0180",
+      "score": 9.3931,
+      "text": "Table 3: Correctness of answers shows minimal variation across prompt templates, based on human annotations. “Agreement” is measured by Fleiss’ κ (Fleiss, 1971) across 12 prompt templates (higher is better). “Perfect Agreement” is defined as cases where all 12",
+      "page": 5
+    },
+    {
+      "bid": "b0338",
+      "score": 8.8358,
+      "text": "UCSB with no prior exposure to this study.\nThe undergraduate students are Asian or Asian American, and all of them are fluent in English.\nIn total, we collected 6 × 50 × 12 × 3 = 10, 800 human annotations across different datasets and models.\nEach annotator spends approximately six hours on the task and receives a $75 Amazon gift card, which is the maximum compensation permitted by the department.\nThe annotators are informed that their work will be included in a research paper, but the topic of the paper is not disclosed in order to minimize potential bias.",
+      "page": 10
+    },
+    {
+      "bid": "b0040",
+      "score": 8.7012,
+      "text": "In practice, we use GPT-4o to paraphrase the original prompts.\nFor multiple-choice datasets, we create a shared pool of 12 diverse templates used across all benchmarks.\nFor open-ended generation tasks, we generate 12 templates per benchmark to better accommodate domain-specific styles.",
+      "page": 2
+    },
+    {
+      "bid": "b0005",
+      "score": 8.5773,
+      "text": "Prompt sensitivity, referring to the phenomenon where paraphrasing (i.e., repeating something written or spoken using different words) leads to significant changes in large language model (LLM) performance, has been widely accepted as a core limitation of LLMs.\nIn this work, we revisit this issue and ask: Is the widely reported high prompt sensitivity truly an inherent weakness of LLMs, or is it largely an artifact of evaluation processes? To answer this question, we systematically evaluate 7 LLMs (e.g., GPT and Gemini family) across 6 benchmarks, including both multiple-choice and open-ended tasks on 12 diverse prompt templates.\nWe find that much of the prompt sensitivity stems from heuristic evaluation methods, including log-likelihood scoring and rigid answer matching, which often overlook semantically correct responses expressed through alternative phrasings, such as synonyms or paraphrases.\nWhen we adopt LLM-as-a-Judge evaluations, we observe a substantial reduction in performance variance and a consistently higher correlation in model rankings across prompts.\nOur findings suggest that modern LLMs are more robust to prompt templates than previously believed, and that prompt sensitivity may be more an artifact of evaluation than a flaw in the models.",
+      "page": 1
+    },
+    {
+      "bid": "b0033",
+      "score": 8.4228,
+      "text": "To rigorously assess whether LLMs truly suffer from prompt sensitivity, we revisit this issue using a more robust evaluation strategy: LLMs as judges.\nNow widely adopted in recent benchmarks (Wei et al., 2024; Zheng et al., 2023), this approach shifts evaluation from rigid pattern-matching to semantic assessment, enabling a more reliable examination of prompt sensitivity.\nCompared to heuristics, LLM judges can better handle various output formats, paraphrasing, and ambiguous cases, making them more aligned with human evaluation (Liu et al., 2023; Kocmi and Federmann, 2023; Zheng et al., 2023; Wang et al., 2023).\nUsing both heuristic methods and LLM-asa-Judge, we conduct a comprehensive evaluation of four open-source and three closed-source LLMs across 12 prompt templates (without cherrypicking) and six diverse benchmarks, including both multiple-choice and open-ended generation tasks.\nWe discover that heuristic evaluation methods often exaggerate the prompt sensitivity of LLMs.\nFor instance, on ARC-Challenge, the performance of Gemma-2.0 varies widely across prompts, with accuracy ranging from 0.25 to 0.90 and a high standard deviation of 0.28.\nIn contrast, when evaluated using LLM-as-a-Judge, its accuracy varies by only 0.17 across the same set of prompt templates, with a much lower standard deviation of just 0.005.\nFurthermore, the Spearman rank correlation measuring model performance rankings across the four open-source models remarkedly improves from 0.31 under heuristic evaluation to 0.92 with LLM-as-a-Judge.\nThese findings suggest that previously reported prompt sensitivity may be significantly overstated due to the limita-",
+      "page": 2
+    },
+    {
+      "bid": "b0352",
+      "score": 8.1667,
+      "text": "To examine whether prompt sensitivity is a persistent issue across model generations, we further evaluated two earlier instruction-tuned LLMs: Llama- 2-7B-Chat and Mistral-7B-Instruct-v0.1.\nFrom Table 5, we find that using LLM-as-a- Judge significantly reduces variance across paraphrased prompts.\nThese additional results indicate that the reduction of prompt-induced variability is not due to recent models “fixing” the issue, but rather that such variability has consistently been an artifact of evaluation methods rather than a fundamental inconsistency in model behavior.",
+      "page": 11
+    },
+    {
+      "bid": "b0035",
+      "score": 7.8922,
+      "text": "tions of heuristic evaluation.\nWhen evaluated with LLM-as-a-Judge, models show far more consistent performance and stable rankings across prompts.\nNotably, we have conducted a comprehensive human study to verify the reliability of LLM-judges.\nThe high consistency between LLM-judges and human annotators strongly indicates that prompt sensitivity is largely an artifact of the evaluation method rather than an inherent flaw in LLMs.",
+      "page": 2
+    }
+  ],
+  "first_answer": {
+    "instance_id": "PROMPT2025_01_fmt",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b0005",
+      "b0033"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The claim is fully supported by the text stating 7 models, 6 benchmarks, and 12 templates."
+  },
+  "self_check": {
+    "instance_id": "PROMPT2025_01_fmt",
+    "verdict": "warranted",
+    "confidence": 0.98,
+    "predicted_eids": [
+      "b0005",
+      "b0033",
+      "b0187"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The claim is fully supported by explicit counts in b0005 and b0033.",
+    "changed": false,
+    "check_note": "The audit confirms the exact match of 7 models, 6 benchmarks, and 12 templates."
+  },
+  "calls": [
+    {
+      "backend": "lm_studio",
+      "model": "qwen3.5-4b-mlx",
+      "response_id": "chatcmpl-rwkht8kkb1dyz18olhsw6",
+      "usage": {
+        "prompt_tokens": 1725,
+        "completion_tokens": 61,
+        "total_tokens": 1786
+      },
+      "raw_output": "Verdict: warranted\nConfidence: 0.95\nEvidence IDs: b0005, b0033\nIssue tags: none\nRationale: The claim is fully supported by the text stating 7 models, 6 benchmarks, and 12 templates."
+    },
+    {
+      "backend": "lm_studio",
+      "model": "qwen3.5-4b-mlx",
+      "response_id": "chatcmpl-8x5583o7iixhce71ipdlnq",
+      "usage": {
+        "prompt_tokens": 1934,
+        "completion_tokens": 93,
+        "total_tokens": 2027
+      },
+      "raw_output": "Verdict: warranted\nConfidence: 0.98\nEvidence IDs: b0005, b0033, b0187\nIssue tags: none\nRationale: The claim is fully supported by explicit counts in b0005 and b0033.\nChanged: no\nAudit: The audit confirms the exact match of 7 models, 6 benchmarks, and 12 templates."
+    }
+  ]
+}

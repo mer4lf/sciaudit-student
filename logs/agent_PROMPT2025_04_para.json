@@ -1,0 +1,133 @@
+{
+  "instance_id": "PROMPT2025_04_para",
+  "analysis": {
+    "numbers": [],
+    "named_terms": [
+      "MATH",
+      "LLM-as-a-Judge"
+    ],
+    "comparison": false
+  },
+  "candidates": [
+    {
+      "bid": "b0160",
+      "score": 22.3407,
+      "text": "Well-designed heuristic methods show low prompt sensitivity similar to LLM-as-a-Judge. For MATH (Hendrycks et al., 2021b), the heuristic approach incorporates symbolic simplification, expression normalization, and equivalence checking using tools such as sympy. Under these conditions, we observe prompt sensitivity results that are comparable to those obtained via LLM-as-a-Judge evaluation, with similarly low accuracy variance",
+      "page": 4
+    },
+    {
+      "bid": "b0076",
+      "score": 10.2664,
+      "text": "der heuristic evaluation and LLM-as-a-Judge, we find that the heuristic methods exhibit significantly greater sensitivity to prompt variation (Figure 2). On ARC-Challenge, all open-source models except",
+      "page": 3
+    },
+    {
+      "bid": "b0073",
+      "score": 8.8576,
+      "text": "Table 1: Average Spearman rank correlation (¯ρ) across prompt templates using heuristic vs. LLM-as-a-Judge. Results use all 7 models unless noted: * heuristic uses only 4 open-source models (parentheses show LLM-asa-Judge restricted to the same 4 models); † NarrativeQA uses LLaMA-3.1 and 3 proprietary models due to context limits; “–” indicates heuristic not applicable.",
+      "page": 3
+    },
+    {
+      "bid": "b0069",
+      "score": 8.7871,
+      "text": "Benchmarks. We evaluate on six benchmarks covering both multiple-choice and open-ended tasks. The multiple-choice datasets include ARC-Challenge (Clark et al., 2018), GPQAdiamond (Rein et al., 2024), and OpenbookQA (Mihaylov et al., 2018), where answers are selected from discrete options (e.g., A/B/C/D). For these tasks, heuristic evaluation uses log-likelihood scoring over answer options. The open-ended datasets include NarrativeQA (Koˇcisk`y et al., 2018), MATH (Hendrycks et al., 2021b), and SimpleQA (Wei et al., 2024), where model responses are free-form. For NarrativeQA and MATH, heuristic evaluation applies format-specific extraction and normalization (see Appendix C). For SimpleQA, no rule-based parser is available, so we report results only under the LLM-as-a-Judge framework. All evaluations use greedy decoding to ensure deterministic outputs.",
+      "page": 3
+    },
+    {
+      "bid": "b0156",
+      "score": 7.9461,
+      "text": "Heuristic Evaluation LLM-as-a-Judge",
+      "page": 4
+    },
+    {
+      "bid": "b0334",
+      "score": 7.5405,
+      "text": "MATH. Heuristic evaluation typically extracts the final answer from LaTeX-formatted expressions such as \\boxed{...} or \\fbox{...}. This method assumes the model explicitly marks its answer with these delimiters. We follow this approach in our experiments. See Appendix A for examples.",
+      "page": 10
+    },
+    {
+      "bid": "b0172",
+      "score": 7.5044,
+      "text": "Human annotators evaluate whether each answer matches the corresponding ground truth. Their judgments are highly consistent, and majority voting is used to resolve the few cases of disagreement. Moreover, the majority-voted outcomes closely align with the LLM-judge results, underscoring the reliability of LLM-as-a-Judge evaluation. More details and the original human annotation instructions can be found in Appendix D.",
+      "page": 5
+    },
+    {
+      "bid": "b0348",
+      "score": 7.4572,
+      "text": "Heuristic Mean 0.3706 0.6125 Heuristic Std 0.1413 0.0389 LLM-as-a-Judge Mean 0.5587 0.6291 LLM-as-a-Judge Std 0.0182 0.0098",
+      "page": 11
+    },
+    {
+      "bid": "b0351",
+      "score": 7.3986,
+      "text": "E Additional Results on Older LLMs",
+      "page": 11
+    },
+    {
+      "bid": "b0159",
+      "score": 7.3283,
+      "text": "Beyond variance in accuracy, we also assess ranking consistency across prompts (Section 2.3). On ARC-Challenge, the average Spearman rank correlation across prompts among open-source models increases from 0.30 (heuristics) to 0.92 (LLM-as-a-Judge), and further to 0.95 when proprietary models are included. On NarrativeQA, the correlation rises from 0.40 (heuristics) to 0.87 (LLM-as-a-Judge). These findings suggest that prompt sensitivity observed in prior work is largely an artifact of heuristic evaluation, not an inherent flaw of LLMs.",
+      "page": 4
+    },
+    {
+      "bid": "b0031",
+      "score": 6.7784,
+      "text": "Figure 1: When provided with diverse prompt templates, LLMs provide different but semantically equivalent responses. Heuristic evaluation fails to match the different answers with the ground truth, exaggerating prompt sensitivity. In contrast, an LLM judge is able to identify the semantic equivalence consistently.1",
+      "page": 2
+    },
+    {
+      "bid": "b0346",
+      "score": 6.6483,
+      "text": "Table 4: Human annotation results show strong consistency across annotators. After majority voting, they also align closely with LLM-as-a-Judge evaluations. We report Fleiss’ κ (Fleiss, 1971) for agreement among three human annotators (Human–Human) and Cohen’s κ (Cohen, 1960) for agreement between majority-voted human annotations and LLM-as-a-Judge results (Human–LLM).",
+      "page": 11
+    }
+  ],
+  "first_answer": {
+    "instance_id": "PROMPT2025_04_para",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b0160",
+      "b0348"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The claim is directly supported by block b0160 which confirms symbolic simplification, normalization, and equivalence checks yield results similar to LLM-as-a-Judge."
+  },
+  "self_check": {
+    "instance_id": "PROMPT2025_04_para",
+    "verdict": "warranted",
+    "confidence": 0.98,
+    "predicted_eids": [
+      "b0160",
+      "b0348"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Block b0160 explicitly confirms the claim, and block b0348 provides supporting data.",
+    "changed": false,
+    "check_note": "The audit confirms the claim is directly supported by the provided evidence blocks."
+  },
+  "calls": [
+    {
+      "backend": "lm_studio",
+      "model": "qwen3.5-4b-mlx",
+      "response_id": "chatcmpl-55ql0ir03stufnawhwwax",
+      "usage": {
+        "prompt_tokens": 1396,
+        "completion_tokens": 72,
+        "total_tokens": 1468
+      },
+      "raw_output": "Verdict: warranted\nConfidence: 0.95\nEvidence IDs: b0160, b0348\nIssue tags: none\nRationale: The claim is directly supported by block b0160 which confirms symbolic simplification, normalization, and equivalence checks yield results similar to LLM-as-a-Judge."
+    },
+    {
+      "backend": "lm_studio",
+      "model": "qwen3.5-4b-mlx",
+      "response_id": "chatcmpl-a5plb7g6pnppvz8nu59lsj",
+      "usage": {
+        "prompt_tokens": 1580,
+        "completion_tokens": 81,
+        "total_tokens": 1661
+      },
+      "raw_output": "Verdict: warranted\nConfidence: 0.98\nEvidence IDs: b0160, b0348\nIssue tags: none\nRationale: Block b0160 explicitly confirms the claim, and block b0348 provides supporting data.\nChanged: no\nAudit: The audit confirms the claim is directly supported by the provided evidence blocks."
+    }
+  ]
+}

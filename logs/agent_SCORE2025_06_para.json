@@ -1,0 +1,139 @@
+{
+  "instance_id": "SCORE2025_06_para",
+  "analysis": {
+    "numbers": [
+      "3.1",
+      "405",
+      "5%"
+    ],
+    "named_terms": [
+      "Only",
+      "Llama-3.1"
+    ],
+    "comparison": false
+  },
+  "candidates": [
+    {
+      "bid": "b0132",
+      "score": 23.6485,
+      "text": "curacy range (60.6% to 71.1%) compared to Llama- 3 70B’s range (68.8% to 72.4%). Moreover, the consistency rate of Llama-3 70B is 13.2% higher than Yi-1.5. Similarly, Mistral Large 123B is 3.2 times smaller than Llama-3.1 405B and its maximum accuracy on AGIEval is only 2.65% lower than Llama-3.1 405B. However, the accuracy range of Llama-3.1 405B is below 3% (75. 3% to 77. 9%), while the accuracy of Mistral 123B is more sensitive to input changes (65.8% to 75.2%). In addition, Llama-3.1 405B has an 11.1% higher CR.",
+      "page": 6
+    },
+    {
+      "bid": "b0130",
+      "score": 20.9687,
+      "text": "Table 7 (Appendix F) summarizes the overall consistency rate and accuracy range for each model by averaging the consistency rates across all experiments and aggregating the accuracies (excluding outliers from the MMLU-Pro and AGIEval datasets to avoid exaggerated claims). For instance, aggregated metric for MMLU-Pro includes 24 predictions per data point (nine predictions for Prompt Robustness, ten for Choice Order Robustness, and five for Non-Greedy evaluation). Figure 5 shows that accuracy range varies significantly depending on the specific model and dataset. For example, Yi-1.5 34B has an accuracy variance of 2% on MATH but 10.5% on AGIEval. The variation in metrics can partially be attributed to differences in training data. Llama-3.1 405B is the only model with an accuracy variance below 5% across all datasets. Overall, mean accuracy and consistency are correlated. Across datasets, all models’ highest mean accuracy and consistency rate is on AGIEval. Every model’s consistency on MATH is lowest. This can be partially attributed to the nature of the task, as models must generate the entire answer for the math problem rather than providing a single-letter response, as in standard MCQs. Model size alone is not a reliable predictor of accuracy and consistency. For example, Mistral Large 123B is 75% bigger than Llama-3.1 70B, but CR on MMLU-Pro is 74% for both, and Llama- 3.1’s accuracy variance is 6.3% compared to 9.9% of Mistral Large. Similarly, Llama-3 70B is almost nine times bigger than Llama-3.1 8B, but the mean accuracy of Llama-3 on MATH is higher by 1.6%, and consistency is lower by 1.7 points. The results highlight why model comparison based on a single metric could be misleading. For example, if",
+      "page": 6
+    },
+    {
+      "bid": "b0102",
+      "score": 18.1363,
+      "text": "Figure 3 illustrates the variation in accuracy across ten prompts for each dataset. There is an outlier prompt, appearing outside the interquartile range of the MMLU-Pro and AGIEval boxplots for all models. This outlier corresponds to the same prompt - “You must reply with only a single letter from",
+      "page": 4
+    },
+    {
+      "bid": "b0128",
+      "score": 16.6487,
+      "text": "Figure 5: Aggregated accuracy ranges for all SCORE robustness tasks and datasets.",
+      "page": 6
+    },
+    {
+      "bid": "b0118",
+      "score": 16.4307,
+      "text": "Table 6 (Appendix E) aggregates non-greedy inference results across all datasets and models. We observe minimal changes in accuracy, except for Mistral 12B. However, despite the stability in accuracy, the consistency rate remains relatively low, indicating unstable predictions. On the MMLU- Pro, Llama-3.1 405B achieves the highest consistency of 83.3%, but only 73.4% of predictions are the same across all seeds. For Llama-3.1 8B, the accuracy varies by 2.32%, but the consistency rate is only 54.4%, with 37.9% of identical predictions across all seeds. Similarly, for MATH, accuracy varies slightly (0.8–3.4%), but overall consistency is low. The highest consistency rate is 74.6% for Qwen-2 72B, with 65.7% of predictions being identical. This variability in predictions can be partially attributed to the difficulty of the problems (see Appendix H for further analysis). For Level 1 problems, 85% of the predictions are identical between different seeds, while for Level 5 problems, only 29.6% are consistent. Hence, harder problems mean a more uniform underlying distribution, and changing the seed changes the \"path\" model takes for a solution. Despite having low accuracy on both datasets, Qwen-2 7B, the smallest model of all, has the highest consistency rate on AGIEval (95.8%) and MMLU-Pro (92.5%).",
+      "page": 5
+    },
+    {
+      "bid": "b0111",
+      "score": 15.7801,
+      "text": "Llama-3.1 405B Mistral Large 123B Llama-3.1 70B Llama-3 70B Qwen2 72B Yi-1.5 34B Mistral Nemo 12B Llama-3.1 8B Qwen2 7B",
+      "page": 5
+    },
+    {
+      "bid": "b0069",
+      "score": 15.6626,
+      "text": "Llama-3.1 405B Mistral Large 123B Llama-3.1 70B Llama-3 70B Qwen2 72B Yi-1.5 34B Mistral Nemo 12B Llama-3.1 8B Qwen2 7B 30",
+      "page": 3
+    },
+    {
+      "bid": "b0018",
+      "score": 15.5141,
+      "text": "Figure 1: Llama-3.1 70B responding inconsistently to an MMLU-Pro question when only prompt is changed.",
+      "page": 1
+    },
+    {
+      "bid": "b0096",
+      "score": 15.5048,
+      "text": "3Llama-3.1-8B-Instruct, Llama-3.1-70B-Instruct, Llama-3.1-405B-Instruct, Meta-Llama-3-70B-Instruct from https://huggingface.co/meta-llama/",
+      "page": 4
+    },
+    {
+      "bid": "b0127",
+      "score": 15.4736,
+      "text": "Llama-3.1 405B Mistral Large 123B Llama-3.1 70B Llama-3 70B Qwen2 72B Yi-1.5 34B Mistral Nemo 12B Llama-3.1 8B Minitron 8B Qwen2 7B",
+      "page": 6
+    },
+    {
+      "bid": "b0116",
+      "score": 15.1548,
+      "text": "with the findings from the Prompt Robustness tests, demonstrating that a higher accuracy does not necessarily imply greater consistency. For example, while Llama-3.1 70B and Llama-3 70B both achieve a consistency rate of 76%, the mean accuracy of Llama-3.1 70B is 9.6% higher.",
+      "page": 5
+    },
+    {
+      "bid": "b0257",
+      "score": 14.0197,
+      "text": "Figure 6: Accuracy ranges and consistency rates (CR) for Llama-3.1 405B model across three datasets a) MMLU- Pro b) AGIEval c) MATH. Each plot represents values across corresponding to specific topics or areas of the dataset (see Appendix A for details). \"All\" - indicates the accuracy and consistency values for the entire dataset. For MMLU-Pro, consistency is not uniformly distributed, and accuracy varies between 3.8% and 10.9%. There are tasks with same consistency but varying accuracy (e.g., health vs. history) and same accuracy but varying consistency (e.g., physics vs. other). For AGIEval, the accuracy variance across subsets ranges from a maximum of 1% on LSAT-AR to a minimum of 2.3% on SAT-EN. In the case of MATH, the trend is clear: as question complexity increases, accuracy decreases, consistency declines, and variance grows.",
+      "page": 15
+    }
+  ],
+  "first_answer": {
+    "instance_id": "SCORE2025_06_para",
+    "verdict": "overclaimed",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b0130",
+      "b0257"
+    ],
+    "issue_tags": [
+      "mismatched_experimental_conditions"
+    ],
+    "rationale_short": "Claim cites \"all datasets\" while evidence shows Llama-3.1 405B exceeds the threshold on MMLU-Pro."
+  },
+  "self_check": {
+    "instance_id": "SCORE2025_06_para",
+    "verdict": "warranted",
+    "confidence": 0.98,
+    "predicted_eids": [
+      "b0130",
+      "b0257"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Evidence confirms Llama-3.1 405B is the sole model with accuracy variance under 5% across all datasets.",
+    "changed": false,
+    "check_note": "The claim is fully supported by the provided text blocks."
+  },
+  "calls": [
+    {
+      "backend": "lm_studio",
+      "model": "qwen3.5-4b-mlx",
+      "response_id": "chatcmpl-92cg4dcy5ypqixunaix6y",
+      "usage": {
+        "prompt_tokens": 2131,
+        "completion_tokens": 72,
+        "total_tokens": 2203
+      },
+      "raw_output": "Verdict: overclaimed\nConfidence: 0.95\nEvidence IDs: b0130, b0257\nIssue tags: mismatched_experimental_conditions\nRationale: Claim cites \"all datasets\" while evidence shows Llama-3.1 405B exceeds the threshold on MMLU-Pro."
+    },
+    {
+      "backend": "lm_studio",
+      "model": "qwen3.5-4b-mlx",
+      "response_id": "chatcmpl-rkg2qcbsnvm2tiwablk5l3",
+      "usage": {
+        "prompt_tokens": 2383,
+        "completion_tokens": 84,
+        "total_tokens": 2467
+      },
+      "raw_output": "Verdict: warranted\nConfidence: 0.98\nEvidence IDs: b0130, b0257\nIssue tags: none\nRationale: Evidence confirms Llama-3.1 405B is the sole model with accuracy variance under 5% across all datasets.\nChanged: no\nAudit: The claim is fully supported by the provided text blocks."
+    }
+  ]
+}

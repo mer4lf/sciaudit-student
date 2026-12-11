@@ -1,0 +1,139 @@
+{
+  "instance_id": "PROMPT2025_01_para",
+  "analysis": {
+    "numbers": [],
+    "named_terms": [
+      "The"
+    ],
+    "comparison": false
+  },
+  "candidates": [
+    {
+      "bid": "b0040",
+      "score": 14.957,
+      "text": "In practice, we use GPT-4o to paraphrase the original prompts. For multiple-choice datasets, we create a shared pool of 12 diverse templates used across all benchmarks. For open-ended generation tasks, we generate 12 templates per benchmark to better accommodate domain-specific styles.",
+      "page": 2
+    },
+    {
+      "bid": "b0282",
+      "score": 13.142,
+      "text": "For NarrativeQA, we use the following 12 prompt templates:",
+      "page": 8
+    },
+    {
+      "bid": "b0260",
+      "score": 12.1191,
+      "text": "For ARC-Challenge, GPQA, and OpenbookQA, we use the following 12 prompt templates:",
+      "page": 7
+    },
+    {
+      "bid": "b0180",
+      "score": 10.4556,
+      "text": "Table 3: Correctness of answers shows minimal variation across prompt templates, based on human annotations. “Agreement” is measured by Fleiss’ κ (Fleiss, 1971) across 12 prompt templates (higher is better). “Perfect Agreement” is defined as cases where all 12",
+      "page": 5
+    },
+    {
+      "bid": "b0073",
+      "score": 10.0615,
+      "text": "Table 1: Average Spearman rank correlation (¯ρ) across prompt templates using heuristic vs. LLM-as-a-Judge. Results use all 7 models unless noted: * heuristic uses only 4 open-source models (parentheses show LLM-asa-Judge restricted to the same 4 models); † NarrativeQA uses LLaMA-3.1 and 3 proprietary models due to context limits; “–” indicates heuristic not applicable.",
+      "page": 3
+    },
+    {
+      "bid": "b0300",
+      "score": 9.8701,
+      "text": "The following 12 pairs of ({text1}, {text2}) are used:",
+      "page": 9
+    },
+    {
+      "bid": "b0162",
+      "score": 9.5481,
+      "text": "Newly proposed benchmarks exhibit low prompt sensitivity. We extend the evaluation to SimpleQA (Wei et al., 2024), a newly proposed benchmark for factual and commonsense reasoning. As no official heuristic evaluation is available, we use LLM-as-a-Judge by default. Applying our prompt sensitivity analysis, we observe a low standard deviation and a high Spearman rank correlation of 0.8121 across 12 prompt templates. These results indicate that model performance remains stable across different prompt variations.",
+      "page": 4
+    },
+    {
+      "bid": "b0194",
+      "score": 9.318,
+      "text": "Sumit Bhatia, and Tanmoy Chakraborty. 2024. Posix: A prompt sensitivity index for large language models. arXiv preprint arXiv:2410.02185.",
+      "page": 6
+    },
+    {
+      "bid": "b0157",
+      "score": 9.269,
+      "text": "Figure 2: The mean and standard deviation of performance across different prompt templates. For all 6 datasets, we show the statistics for all pairs of evaluation methods and models, excluding the cases when the model’s context length is not enough for the task or when the heuristic evaluation method is not available. The standard deviation of the LLM-as-a-Judge method is always low. For NarrativeQA, the absence of results for Mistral and Qwen is primarily due to the long-context requirement of this dataset.",
+      "page": 4
+    },
+    {
+      "bid": "b0187",
+      "score": 8.7063,
+      "text": "Due to computational constraints, we evaluate each benchmark using only 12 prompt templates. However, we find that results are stable across scales. For example, on ARC-Challenge, the ranking consistency and variance metrics using 12 prompts closely match those obtained with over 100 prompts, suggesting that our analysis is representative.",
+      "page": 6
+    },
+    {
+      "bid": "b0053",
+      "score": 8.4116,
+      "text": ". A lower standard deviation indicates that the model’s performance is stable across different prompt templates.",
+      "page": 3
+    },
+    {
+      "bid": "b0005",
+      "score": 8.3876,
+      "text": "Prompt sensitivity, referring to the phenomenon where paraphrasing (i.e., repeating something written or spoken using different words) leads to significant changes in large language model (LLM) performance, has been widely accepted as a core limitation of LLMs. In this work, we revisit this issue and ask: Is the widely reported high prompt sensitivity truly an inherent weakness of LLMs, or is it largely an artifact of evaluation processes? To answer this question, we systematically evaluate 7 LLMs (e.g., GPT and Gemini family) across 6 benchmarks, including both multiple-choice and open-ended tasks on 12 diverse prompt templates. We find that much of the prompt sensitivity stems from heuristic evaluation methods, including log-likelihood scoring and rigid answer matching, which often overlook semantically correct responses expressed through alternative phrasings, such as synonyms or paraphrases. When we adopt LLM-as-a-Judge evaluations, we observe a substantial reduction in performance variance and a consistently higher correlation in model rankings across prompts. Our findings suggest that modern LLMs are more robust to prompt templates than previously believed, and that prompt sensitivity may be more an artifact of evaluation than a flaw in the models.",
+      "page": 1
+    }
+  ],
+  "first_answer": {
+    "instance_id": "PROMPT2025_01_para",
+    "verdict": "overclaimed",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b0040",
+      "b0187",
+      "b0005"
+    ],
+    "issue_tags": [
+      "mismatched_experimental_conditions"
+    ],
+    "rationale_short": "Claim states 12 templates for all benchmarks, but text notes open-ended tasks use 12 per benchmark."
+  },
+  "self_check": {
+    "instance_id": "PROMPT2025_01_para",
+    "verdict": "overclaimed",
+    "confidence": 0.92,
+    "predicted_eids": [
+      "b0187",
+      "b0040",
+      "b0005"
+    ],
+    "issue_tags": [
+      "unsupported_generalization",
+      "mismatched_experimental_conditions"
+    ],
+    "rationale_short": "Text confirms 12 templates per benchmark, not a single pool of 12 for all tasks.",
+    "changed": true,
+    "check_note": "Corrected scope from global pool to per-benchmark allocation."
+  },
+  "calls": [
+    {
+      "backend": "lm_studio",
+      "model": "qwen3.5-4b-mlx",
+      "response_id": "chatcmpl-f606oyki6drnm49demejnn",
+      "usage": {
+        "prompt_tokens": 1271,
+        "completion_tokens": 72,
+        "total_tokens": 1343
+      },
+      "raw_output": "Verdict: overclaimed\nConfidence: 0.95\nEvidence IDs: b0040, b0187, b0005\nIssue tags: mismatched_experimental_conditions\nRationale: Claim states 12 templates for all benchmarks, but text notes open-ended tasks use 12 per benchmark."
+    },
+    {
+      "backend": "lm_studio",
+      "model": "qwen3.5-4b-mlx",
+      "response_id": "chatcmpl-f2pqfk3n9jfo3k70p3s0qd",
+      "usage": {
+        "prompt_tokens": 1429,
+        "completion_tokens": 93,
+        "total_tokens": 1522
+      },
+      "raw_output": "Verdict: overclaimed\nConfidence: 0.92\nEvidence IDs: b0187, b0040, b0005\nIssue tags: mismatched_experimental_conditions, unsupported_generalization\nRationale: Text confirms 12 templates per benchmark, not a single pool of 12 for all tasks.\nChanged: yes\nAudit: Corrected scope from global pool to per-benchmark allocation."
+    }
+  ]
+}

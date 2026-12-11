@@ -1,0 +1,140 @@
+{
+  "instance_id": "PROMPT2025_06_para",
+  "analysis": {
+    "numbers": [
+      "50",
+      "12",
+      "600"
+    ],
+    "named_terms": [],
+    "comparison": false
+  },
+  "candidates": [
+    {
+      "bid": "b0171",
+      "score": 28.5114,
+      "text": "To assess the reliability of LLM-judges, we compare them against human annotations. We recruit human annotators to manually evaluate answer correctness. For each dataset, we randomly sample 50 questions and collect answers from one model under all 12 prompt templates, yielding 600 answers per dataset-model pair. For ARC-Challenge, OpenbookQA, and GPQA Diamond, we evaluate Gemma-2; for NarrativeQA, MATH, and SimpleQA, we evaluate GPT-4.1-mini. We also report results on the combined set of all six subsets.",
+      "page": 5
+    },
+    {
+      "bid": "b0047",
+      "score": 17.383,
+      "text": "Performance Variation. For each model and dataset, we compute the accuracy under every prompt template and report the standard deviation across all prompt variants. Let P = {p1, p2, . . . , pn} denote the set of prompt templates for a given benchmark D, and let f be the model under evaluation. The performance of model f under prompt pi is denoted by Api",
+      "page": 3
+    },
+    {
+      "bid": "b0314",
+      "score": 16.3507,
+      "text": "For SimpleQA, we use the prompt template {instruction}{question}, where {question} is the original questions in the benchmark, and {instruction} is one of the 12 following strings:",
+      "page": 9
+    },
+    {
+      "bid": "b0259",
+      "score": 14.2418,
+      "text": "In this section, we list the diverse prompt templates we use for each benchmark.",
+      "page": 7
+    },
+    {
+      "bid": "b0282",
+      "score": 13.142,
+      "text": "For NarrativeQA, we use the following 12 prompt templates:",
+      "page": 8
+    },
+    {
+      "bid": "b0039",
+      "score": 13.0061,
+      "text": "To evaluate LLM sensitivity to prompt phrasing, we construct diverse prompt templates for each benchmark. These templates vary in instruction wording, answer formatting (e.g., using letters vs. numbers), and how responses are requested, while keeping the task content unchanged (Appendix A).",
+      "page": 2
+    },
+    {
+      "bid": "b0040",
+      "score": 12.6088,
+      "text": "In practice, we use GPT-4o to paraphrase the original prompts. For multiple-choice datasets, we create a shared pool of 12 diverse templates used across all benchmarks. For open-ended generation tasks, we generate 12 templates per benchmark to better accommodate domain-specific styles.",
+      "page": 2
+    },
+    {
+      "bid": "b0260",
+      "score": 12.1191,
+      "text": "For ARC-Challenge, GPQA, and OpenbookQA, we use the following 12 prompt templates:",
+      "page": 7
+    },
+    {
+      "bid": "b0181",
+      "score": 11.7548,
+      "text": "prompt templates yield the same correctness judgment for a given question. We report the percentage of questions with perfect agreement.",
+      "page": 5
+    },
+    {
+      "bid": "b0031",
+      "score": 10.7378,
+      "text": "Figure 1: When provided with diverse prompt templates, LLMs provide different but semantically equivalent responses. Heuristic evaluation fails to match the different answers with the ground truth, exaggerating prompt sensitivity. In contrast, an LLM judge is able to identify the semantic equivalence consistently.1",
+      "page": 2
+    },
+    {
+      "bid": "b0338",
+      "score": 10.214,
+      "text": "UCSB with no prior exposure to this study. The undergraduate students are Asian or Asian American, and all of them are fluent in English. In total, we collected 6 × 50 × 12 × 3 = 10, 800 human annotations across different datasets and models. Each annotator spends approximately six hours on the task and receives a $75 Amazon gift card, which is the maximum compensation permitted by the department. The annotators are informed that their work will be included in a research paper, but the topic of the paper is not disclosed in order to minimize potential bias.",
+      "page": 10
+    },
+    {
+      "bid": "b0056",
+      "score": 10.0414,
+      "text": "Ranking Consistency. Beyond absolute performance, we also measure how model rankings vary across prompt templates. Given a set of K models, we rank them based on their performance under each prompt and compute pairwise Spearman’s rank correlation between all prompt pairs (Spearman, 1904). Given two templates pi and pj, and the corresponding performance vectors {Api",
+      "page": 3
+    }
+  ],
+  "first_answer": {
+    "instance_id": "PROMPT2025_06_para",
+    "verdict": "overclaimed",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b0338",
+      "b0171"
+    ],
+    "issue_tags": [
+      "unsupported_generalization",
+      "mismatched_experimental_conditions"
+    ],
+    "rationale_short": "Candidate b0338 specifies 10,800 total annotations across six datasets, contradicting the claim of exactly 600 per pair."
+  },
+  "self_check": {
+    "instance_id": "PROMPT2025_06_para",
+    "verdict": "overclaimed",
+    "confidence": 0.98,
+    "predicted_eids": [
+      "b0338",
+      "b0171"
+    ],
+    "issue_tags": [
+      "unsupported_generalization",
+      "mismatched_experimental_conditions"
+    ],
+    "rationale_short": "The claim mixes human study totals with model-specific pair counts, ignoring the 10,800 total vs. 600 per pair distinction.",
+    "changed": true,
+    "check_note": "The verdict correctly identifies the contradiction between the 600 per pair claim and the 10,800 total in b0338."
+  },
+  "calls": [
+    {
+      "backend": "lm_studio",
+      "model": "qwen3.5-4b-mlx",
+      "response_id": "chatcmpl-sfmq8m50sfgt29ydgmhkk",
+      "usage": {
+        "prompt_tokens": 1129,
+        "completion_tokens": 80,
+        "total_tokens": 1209
+      },
+      "raw_output": "Verdict: overclaimed\nConfidence: 0.95\nEvidence IDs: b0338, b0171\nIssue tags: mismatched_experimental_conditions, unsupported_generalization\nRationale: Candidate b0338 specifies 10,800 total annotations across six datasets, contradicting the claim of exactly 600 per pair."
+    },
+    {
+      "backend": "lm_studio",
+      "model": "qwen3.5-4b-mlx",
+      "response_id": "chatcmpl-uhvcczkpsenip7tz4jkj3",
+      "usage": {
+        "prompt_tokens": 1312,
+        "completion_tokens": 118,
+        "total_tokens": 1430
+      },
+      "raw_output": "Verdict: overclaimed\nConfidence: 0.98\nEvidence IDs: b0338, b0171\nIssue tags: mismatched_experimental_conditions, unsupported_generalization\nRationale: The claim mixes human study totals with model-specific pair counts, ignoring the 10,800 total vs. 600 per pair distinction.\nChanged: yes\nAudit: The verdict correctly identifies the contradiction between the 600 per pair claim and the 10,800 total in b0338."
+    }
+  ]
+}
