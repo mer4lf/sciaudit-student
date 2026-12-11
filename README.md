@@ -66,7 +66,7 @@ cp .env.example .env
 .venv/bin/python scripts/validate.py --kind prediction --path data/submission/agent_raw.jsonl --inputs data/submission/inputs.jsonl
 ```
 
-Итоговые файлы предсказаний не редактируйте напрямую. Подтверждённые Иваном метки находятся в `final_annotations.jsonl`; `llm_corrected.jsonl` и `agent_corrected.jsonl` предназначены для исправленных человеком копий ответов моделей и пока не заполнены. Различия с эталоном перечислены в `reports/answer_audit.md`. В `reviewer_id` указано `null`, поскольку независимого проверяющего не было. Эксперимент на устойчивость уже запущен после предварительной проверки эквивалентности; авторская проверка перефразирований в `data/robustness/manifest.jsonl` пока не отмечена.
+Итоговые файлы предсказаний не редактируйте напрямую. Подтверждённые Иваном метки находятся в `final_annotations.jsonl`; `llm_corrected.jsonl` и `agent_corrected.jsonl` предназначены для исправленных человеком копий ответов моделей и пока не заполнены. Различия с эталоном перечислены в `reports/answer_audit.md`. В `reviewer_id` указано `null`, поскольку независимого проверяющего не было. Эксперимент на устойчивость выполнен; Иван сообщил, что проверил эквивалентность вариантов, после чего она была повторно сверена с исходными утверждениями и текстом статей. Статус отражён в `data/robustness/manifest.jsonl`.
 
 ```bash
 .venv/bin/python scripts/check_submission.py --data-dir data/submission --solo

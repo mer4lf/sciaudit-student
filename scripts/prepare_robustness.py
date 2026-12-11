@@ -30,6 +30,8 @@ def main():
         for block in paper["blocks"]:
             block["text"] = re.sub(r"\. +(?=[A-Z])", ".\n", block["text"])
         (dest / "papers" / f"{pid}_formatted.json").write_text(json.dumps(paper, ensure_ascii=False, indent=2) + "\n")
+    old_inputs = {x["instance_id"]: x for x in map(json.loads, (dest / "inputs.jsonl").read_text().splitlines())} if (dest / "inputs.jsonl").exists() else {}
+    old_manifest = {x["instance_id"]: x for x in map(json.loads, (dest / "manifest.jsonl").read_text().splitlines())} if (dest / "manifest.jsonl").exists() else {}
     inputs, manifest = [], []
     for iid, paraphrase in PARAPHRASES.items():
         base = original[iid]
@@ -41,8 +43,14 @@ def main():
         fmt["article_path"] = f"data/robustness/papers/{base['paper_id']}_formatted.json"
         for variant, kind in ((para, "claim_paraphrase"), (fmt, "article_formatting")):
             inputs.append(variant)
-            manifest.append({"instance_id": variant["instance_id"], "original_instance_id": iid,
-                             "transformation": kind, "equivalence_review": "pending_author_check_solo"})
+            record = {"instance_id": variant["instance_id"], "original_instance_id": iid,
+                      "transformation": kind, "equivalence_review": "pending_author_check_solo"}
+            if old_inputs.get(variant["instance_id"]) == variant:
+                previous = old_manifest.get(variant["instance_id"], {})
+                for key in ("equivalence_review", "technical_recheck", "review_date"):
+                    if key in previous:
+                        record[key] = previous[key]
+            manifest.append(record)
     write(dest / "inputs.jsonl", inputs)
     write(dest / "manifest.jsonl", manifest)
     print(f"Prepared {len(inputs)} variants from {len(PARAPHRASES)} claims")
