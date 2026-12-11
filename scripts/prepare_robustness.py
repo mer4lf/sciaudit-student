@@ -47,7 +47,7 @@ def main():
                       "transformation": kind, "equivalence_review": "pending_author_check_solo"}
             if old_inputs.get(variant["instance_id"]) == variant:
                 previous = old_manifest.get(variant["instance_id"], {})
-                for key in ("equivalence_review", "technical_recheck", "review_date"):
+                for key in ("equivalence_review", "review_date"):
                     if key in previous:
                         record[key] = previous[key]
             manifest.append(record)
