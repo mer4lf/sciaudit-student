@@ -1,6 +1,6 @@
 # SciAudit Student: проект по двум статьям
 
-Презентация для защиты: [скачать PPTX](presentation/sciaudit-student-defense.pptx). В файле 10 основных слайдов примерно на 5 минут и 4 слайда приложения с подробными утверждениями и ответами.
+Презентация для защиты: [PPTX](presentation/sciaudit-student-defense.pptx) и [PDF](presentation/sciaudit-student-defense.pdf). Всего 14 слайдов: 10 для выступления примерно на 5 минут и 4 в приложении с подробными утверждениями и ответами.
 
 Основа проекта — официальный [шаблон](https://github.com/mcpushka/project-repo). Выбраны публикации из выданного списка: SCORE (позиция 49) и Flaw or Artifact? (позиция 50). Полные библиографические данные, DOI и ссылки на PDF находятся в `data/submission/paper_sources.jsonl`. Публикации ACL Anthology с 2016 года распространяются по CC BY 4.0; при использовании сохраняйте ссылки на авторов и издателя.
 
