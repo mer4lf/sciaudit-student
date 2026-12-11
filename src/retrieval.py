@@ -12,6 +12,13 @@ def tokens(value):
 def rank(claim, blocks, top_k=12):
     docs = [tokens(b["text"]) for b in blocks]
     query = set(tokens(claim))
+    # Claims often spell numbers while papers use digits (e.g. "seven" vs "7").
+    number_words = {
+        "one": "1", "two": "2", "three": "3", "four": "4", "five": "5",
+        "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10",
+        "eleven": "11", "twelve": "12",
+    }
+    query.update(number_words[token] for token in tuple(query) if token in number_words)
     n = len(docs)
     average_length = sum(map(len, docs)) / max(n, 1)
     df = Counter(term for doc in docs for term in set(doc))

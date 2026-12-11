@@ -1,0 +1,138 @@
+{
+  "instance_id": "PROMPT2025_06",
+  "analysis": {
+    "numbers": [
+      "50",
+      "12",
+      "600"
+    ],
+    "named_terms": [
+      "For"
+    ],
+    "comparison": false
+  },
+  "candidates": [
+    {
+      "bid": "b0171",
+      "score": 34.0652,
+      "text": "To assess the reliability of LLM-judges, we compare them against human annotations. We recruit human annotators to manually evaluate answer correctness. For each dataset, we randomly sample 50 questions and collect answers from one model under all 12 prompt templates, yielding 600 answers per dataset-model pair. For ARC-Challenge, OpenbookQA, and GPQA Diamond, we evaluate Gemma-2; for NarrativeQA, MATH, and SimpleQA, we evaluate GPT-4.1-mini. We also report results on the combined set of all six subsets.",
+      "page": 5
+    },
+    {
+      "bid": "b0047",
+      "score": 20.3949,
+      "text": "Performance Variation. For each model and dataset, we compute the accuracy under every prompt template and report the standard deviation across all prompt variants. Let P = {p1, p2, . . . , pn} denote the set of prompt templates for a given benchmark D, and let f be the model under evaluation. The performance of model f under prompt pi is denoted by Api",
+      "page": 3
+    },
+    {
+      "bid": "b0314",
+      "score": 20.338,
+      "text": "For SimpleQA, we use the prompt template {instruction}{question}, where {question} is the original questions in the benchmark, and {instruction} is one of the 12 following strings:",
+      "page": 9
+    },
+    {
+      "bid": "b0259",
+      "score": 18.0356,
+      "text": "In this section, we list the diverse prompt templates we use for each benchmark.",
+      "page": 7
+    },
+    {
+      "bid": "b0040",
+      "score": 16.8397,
+      "text": "In practice, we use GPT-4o to paraphrase the original prompts. For multiple-choice datasets, we create a shared pool of 12 diverse templates used across all benchmarks. For open-ended generation tasks, we generate 12 templates per benchmark to better accommodate domain-specific styles.",
+      "page": 2
+    },
+    {
+      "bid": "b0330",
+      "score": 14.3203,
+      "text": "Figure 3 shows the prompt we use for LLM-asa-Judge. For each benchmark, we make minor task-specific modifications to the judging prompt. For SimpleQA, we use the official prompt from OpenAI.",
+      "page": 10
+    },
+    {
+      "bid": "b0260",
+      "score": 13.6674,
+      "text": "For ARC-Challenge, GPQA, and OpenbookQA, we use the following 12 prompt templates:",
+      "page": 7
+    },
+    {
+      "bid": "b0039",
+      "score": 13.2657,
+      "text": "To evaluate LLM sensitivity to prompt phrasing, we construct diverse prompt templates for each benchmark. These templates vary in instruction wording, answer formatting (e.g., using letters vs. numbers), and how responses are requested, while keeping the task content unchanged (Appendix A).",
+      "page": 2
+    },
+    {
+      "bid": "b0056",
+      "score": 13.1936,
+      "text": "Ranking Consistency. Beyond absolute performance, we also measure how model rankings vary across prompt templates. Given a set of K models, we rank them based on their performance under each prompt and compute pairwise Spearman’s rank correlation between all prompt pairs (Spearman, 1904). Given two templates pi and pj, and the corresponding performance vectors {Api",
+      "page": 3
+    },
+    {
+      "bid": "b0282",
+      "score": 13.142,
+      "text": "For NarrativeQA, we use the following 12 prompt templates:",
+      "page": 8
+    },
+    {
+      "bid": "b0063",
+      "score": 12.3854,
+      "text": "k K(K2−1) , where dk is the difference in rankings of the k-th model under prompts pi and pj, and K is the number of models. The rank correlation coefficient, ρ, ranges from −1 to 1, with higher values indicating stronger agreement in ranking consistency.",
+      "page": 3
+    },
+    {
+      "bid": "b0180",
+      "score": 12.2414,
+      "text": "Table 3: Correctness of answers shows minimal variation across prompt templates, based on human annotations. “Agreement” is measured by Fleiss’ κ (Fleiss, 1971) across 12 prompt templates (higher is better). “Perfect Agreement” is defined as cases where all 12",
+      "page": 5
+    }
+  ],
+  "first_answer": {
+    "instance_id": "PROMPT2025_06",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b0171",
+      "b0260",
+      "b0282"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Block b0171 explicitly confirms sampling 50 questions, using 12 templates, and yielding 600 answers per pair."
+  },
+  "self_check": {
+    "instance_id": "PROMPT2025_06",
+    "verdict": "warranted",
+    "confidence": 0.98,
+    "predicted_eids": [
+      "b0171",
+      "b0260",
+      "b0282"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Block b0171 explicitly confirms the sampling of 50 questions, 12 templates, and 600 answers per pair.",
+    "changed": false,
+    "check_note": "The claim is fully supported by the provided text blocks without contradiction or missing data."
+  },
+  "calls": [
+    {
+      "backend": "lm_studio",
+      "model": "qwen3.5-4b-mlx",
+      "response_id": "chatcmpl-d0ybw0uwbfhlgp7csy7mn",
+      "usage": {
+        "prompt_tokens": 1102,
+        "completion_tokens": 74,
+        "total_tokens": 1176
+      },
+      "raw_output": "Verdict: warranted\nConfidence: 0.95\nEvidence IDs: b0171, b0260, b0282\nIssue tags: none\nRationale: Block b0171 explicitly confirms sampling 50 questions, using 12 templates, and yielding 600 answers per pair."
+    },
+    {
+      "backend": "lm_studio",
+      "model": "qwen3.5-4b-mlx",
+      "response_id": "chatcmpl-24h6qx9zwvbwxfhob40b6f",
+      "usage": {
+        "prompt_tokens": 1256,
+        "completion_tokens": 97,
+        "total_tokens": 1353
+      },
+      "raw_output": "Verdict: warranted\nConfidence: 0.98\nEvidence IDs: b0171, b0260, b0282\nIssue tags: none\nRationale: Block b0171 explicitly confirms the sampling of 50 questions, 12 templates, and 600 answers per pair.\nChanged: no\nAudit: The claim is fully supported by the provided text blocks without contradiction or missing data."
+    }
+  ]
+}

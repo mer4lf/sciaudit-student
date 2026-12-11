@@ -1,0 +1,88 @@
+{
+  "llm": {
+    "backend": "lm_studio",
+    "model": "qwen3.5-4b-mlx",
+    "response_id": "chatcmpl-7fhxlcprfd5yjfyxmh74",
+    "usage": {
+      "prompt_tokens": 1709,
+      "completion_tokens": 52,
+      "total_tokens": 1761
+    },
+    "raw_output": "Verdict: warranted\nConfidence: 0.95\nEvidence IDs: b0158, b0033\nIssue tags: none\nRationale: The claim is directly supported by specific numerical values in the provided text."
+  },
+  "context_blocks": 12,
+  "retrieval": [
+    {
+      "bid": "b0158",
+      "score": 20.2133,
+      "text": "Qwen-2 show much higher standard deviations under heuristics. For instance, Gemma-2.0 yields a deviation of 0.28, versus just 0.005 with LLM-asa-Judge. Its accuracy range spans 0.25–0.90 under heuristics, compared to only 0.17 with LLM-asa-Judge. Additionally, mean accuracy improves under LLM-as-a-Judge, suggesting heuristic methods often miss valid answers due to overly rigid extraction rules.",
+      "page": 4
+    },
+    {
+      "bid": "b0047",
+      "score": 18.9635,
+      "text": "Performance Variation. For each model and dataset, we compute the accuracy under every prompt template and report the standard deviation across all prompt variants. Let P = {p1, p2, . . . , pn} denote the set of prompt templates for a given benchmark D, and let f be the model under evaluation. The performance of model f under prompt pi is denoted by Api",
+      "page": 3
+    },
+    {
+      "bid": "b0157",
+      "score": 17.8528,
+      "text": "Figure 2: The mean and standard deviation of performance across different prompt templates. For all 6 datasets, we show the statistics for all pairs of evaluation methods and models, excluding the cases when the model’s context length is not enough for the task or when the heuristic evaluation method is not available. The standard deviation of the LLM-as-a-Judge method is always low. For NarrativeQA, the absence of results for Mistral and Qwen is primarily due to the long-context requirement of this dataset.",
+      "page": 4
+    },
+    {
+      "bid": "b0076",
+      "score": 17.4671,
+      "text": "der heuristic evaluation and LLM-as-a-Judge, we find that the heuristic methods exhibit significantly greater sensitivity to prompt variation (Figure 2). On ARC-Challenge, all open-source models except",
+      "page": 3
+    },
+    {
+      "bid": "b0053",
+      "score": 16.5452,
+      "text": ". A lower standard deviation indicates that the model’s performance is stable across different prompt templates.",
+      "page": 3
+    },
+    {
+      "bid": "b0033",
+      "score": 16.3261,
+      "text": "To rigorously assess whether LLMs truly suffer from prompt sensitivity, we revisit this issue using a more robust evaluation strategy: LLMs as judges. Now widely adopted in recent benchmarks (Wei et al., 2024; Zheng et al., 2023), this approach shifts evaluation from rigid pattern-matching to semantic assessment, enabling a more reliable examination of prompt sensitivity. Compared to heuristics, LLM judges can better handle various output formats, paraphrasing, and ambiguous cases, making them more aligned with human evaluation (Liu et al., 2023; Kocmi and Federmann, 2023; Zheng et al., 2023; Wang et al., 2023). Using both heuristic methods and LLM-asa-Judge, we conduct a comprehensive evaluation of four open-source and three closed-source LLMs across 12 prompt templates (without cherrypicking) and six diverse benchmarks, including both multiple-choice and open-ended generation tasks. We discover that heuristic evaluation methods often exaggerate the prompt sensitivity of LLMs. For instance, on ARC-Challenge, the performance of Gemma-2.0 varies widely across prompts, with accuracy ranging from 0.25 to 0.90 and a high standard deviation of 0.28. In contrast, when evaluated using LLM-as-a-Judge, its accuracy varies by only 0.17 across the same set of prompt templates, with a much lower standard deviation of just 0.005. Furthermore, the Spearman rank correlation measuring model performance rankings across the four open-source models remarkedly improves from 0.31 under heuristic evaluation to 0.92 with LLM-as-a-Judge. These findings suggest that previously reported prompt sensitivity may be significantly overstated due to the limita-",
+      "page": 2
+    },
+    {
+      "bid": "b0162",
+      "score": 15.0042,
+      "text": "Newly proposed benchmarks exhibit low prompt sensitivity. We extend the evaluation to SimpleQA (Wei et al., 2024), a newly proposed benchmark for factual and commonsense reasoning. As no official heuristic evaluation is available, we use LLM-as-a-Judge by default. Applying our prompt sensitivity analysis, we observe a low standard deviation and a high Spearman rank correlation of 0.8121 across 12 prompt templates. These results indicate that model performance remains stable across different prompt variations.",
+      "page": 4
+    },
+    {
+      "bid": "b0260",
+      "score": 13.8866,
+      "text": "For ARC-Challenge, GPQA, and OpenbookQA, we use the following 12 prompt templates:",
+      "page": 7
+    },
+    {
+      "bid": "b0164",
+      "score": 12.8444,
+      "text": "To further examine whether evaluation outcomes vary significantly when using different LLMs as judges, we conducted an additional analysis on the ARC-Challenge dataset with GPT-4o-mini as the judge. As shown in Table 2, both the standard deviation across different prompts and the ranking correlation remain consistent regardless of whether GPT or Gemini is used as the judge. This suggests that LLM-as-a-Judge evaluations are robust across different LLMs, reinforcing our main argument that",
+      "page": 4
+    },
+    {
+      "bid": "b0185",
+      "score": 12.1796,
+      "text": "In this work, we demonstrate that much of the observed prompt sensitivity in LLM evaluations is not due to inherent model weaknesses, but rather an artifact introduced by heuristic evaluation methods. Through comprehensive experiments using LLMas-a-Judge across multiple benchmarks and prompt templates, we reveal that model performance and rankings are substantially more stable and reliable than previously reported. We hope this work sheds light on prompt sensitivity in LLM evaluation and encourages broader adoption of LLM-as-a-Judge to evaluate the true capabilities of LLMs.",
+      "page": 5
+    },
+    {
+      "bid": "b0171",
+      "score": 11.8412,
+      "text": "To assess the reliability of LLM-judges, we compare them against human annotations. We recruit human annotators to manually evaluate answer correctness. For each dataset, we randomly sample 50 questions and collect answers from one model under all 12 prompt templates, yielding 600 answers per dataset-model pair. For ARC-Challenge, OpenbookQA, and GPQA Diamond, we evaluate Gemma-2; for NarrativeQA, MATH, and SimpleQA, we evaluate GPT-4.1-mini. We also report results on the combined set of all six subsets.",
+      "page": 5
+    },
+    {
+      "bid": "b0160",
+      "score": 11.8368,
+      "text": "Well-designed heuristic methods show low prompt sensitivity similar to LLM-as-a-Judge. For MATH (Hendrycks et al., 2021b), the heuristic approach incorporates symbolic simplification, expression normalization, and equivalence checking using tools such as sympy. Under these conditions, we observe prompt sensitivity results that are comparable to those obtained via LLM-as-a-Judge evaluation, with similarly low accuracy variance",
+      "page": 4
+    }
+  ]
+}

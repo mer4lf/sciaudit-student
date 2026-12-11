@@ -1,0 +1,134 @@
+{
+  "instance_id": "PROMPT2025_04",
+  "analysis": {
+    "numbers": [],
+    "named_terms": [
+      "For",
+      "MATH",
+      "LLM-as-a-Judge"
+    ],
+    "comparison": false
+  },
+  "candidates": [
+    {
+      "bid": "b0160",
+      "score": 33.8326,
+      "text": "Well-designed heuristic methods show low prompt sensitivity similar to LLM-as-a-Judge. For MATH (Hendrycks et al., 2021b), the heuristic approach incorporates symbolic simplification, expression normalization, and equivalence checking using tools such as sympy. Under these conditions, we observe prompt sensitivity results that are comparable to those obtained via LLM-as-a-Judge evaluation, with similarly low accuracy variance",
+      "page": 4
+    },
+    {
+      "bid": "b0069",
+      "score": 11.4684,
+      "text": "Benchmarks. We evaluate on six benchmarks covering both multiple-choice and open-ended tasks. The multiple-choice datasets include ARC-Challenge (Clark et al., 2018), GPQAdiamond (Rein et al., 2024), and OpenbookQA (Mihaylov et al., 2018), where answers are selected from discrete options (e.g., A/B/C/D). For these tasks, heuristic evaluation uses log-likelihood scoring over answer options. The open-ended datasets include NarrativeQA (Koˇcisk`y et al., 2018), MATH (Hendrycks et al., 2021b), and SimpleQA (Wei et al., 2024), where model responses are free-form. For NarrativeQA and MATH, heuristic evaluation applies format-specific extraction and normalization (see Appendix C). For SimpleQA, no rule-based parser is available, so we report results only under the LLM-as-a-Judge framework. All evaluations use greedy decoding to ensure deterministic outputs.",
+      "page": 3
+    },
+    {
+      "bid": "b0156",
+      "score": 11.4385,
+      "text": "Heuristic Evaluation LLM-as-a-Judge",
+      "page": 4
+    },
+    {
+      "bid": "b0076",
+      "score": 11.1924,
+      "text": "der heuristic evaluation and LLM-as-a-Judge, we find that the heuristic methods exhibit significantly greater sensitivity to prompt variation (Figure 2). On ARC-Challenge, all open-source models except",
+      "page": 3
+    },
+    {
+      "bid": "b0157",
+      "score": 10.9609,
+      "text": "Figure 2: The mean and standard deviation of performance across different prompt templates. For all 6 datasets, we show the statistics for all pairs of evaluation methods and models, excluding the cases when the model’s context length is not enough for the task or when the heuristic evaluation method is not available. The standard deviation of the LLM-as-a-Judge method is always low. For NarrativeQA, the absence of results for Mistral and Qwen is primarily due to the long-context requirement of this dataset.",
+      "page": 4
+    },
+    {
+      "bid": "b0172",
+      "score": 10.2891,
+      "text": "Human annotators evaluate whether each answer matches the corresponding ground truth. Their judgments are highly consistent, and majority voting is used to resolve the few cases of disagreement. Moreover, the majority-voted outcomes closely align with the LLM-judge results, underscoring the reliability of LLM-as-a-Judge evaluation. More details and the original human annotation instructions can be found in Appendix D.",
+      "page": 5
+    },
+    {
+      "bid": "b0031",
+      "score": 9.5516,
+      "text": "Figure 1: When provided with diverse prompt templates, LLMs provide different but semantically equivalent responses. Heuristic evaluation fails to match the different answers with the ground truth, exaggerating prompt sensitivity. In contrast, an LLM judge is able to identify the semantic equivalence consistently.1",
+      "page": 2
+    },
+    {
+      "bid": "b0073",
+      "score": 9.4851,
+      "text": "Table 1: Average Spearman rank correlation (¯ρ) across prompt templates using heuristic vs. LLM-as-a-Judge. Results use all 7 models unless noted: * heuristic uses only 4 open-source models (parentheses show LLM-asa-Judge restricted to the same 4 models); † NarrativeQA uses LLaMA-3.1 and 3 proprietary models due to context limits; “–” indicates heuristic not applicable.",
+      "page": 3
+    },
+    {
+      "bid": "b0162",
+      "score": 8.7469,
+      "text": "Newly proposed benchmarks exhibit low prompt sensitivity. We extend the evaluation to SimpleQA (Wei et al., 2024), a newly proposed benchmark for factual and commonsense reasoning. As no official heuristic evaluation is available, we use LLM-as-a-Judge by default. Applying our prompt sensitivity analysis, we observe a low standard deviation and a high Spearman rank correlation of 0.8121 across 12 prompt templates. These results indicate that model performance remains stable across different prompt variations.",
+      "page": 4
+    },
+    {
+      "bid": "b0346",
+      "score": 8.4689,
+      "text": "Table 4: Human annotation results show strong consistency across annotators. After majority voting, they also align closely with LLM-as-a-Judge evaluations. We report Fleiss’ κ (Fleiss, 1971) for agreement among three human annotators (Human–Human) and Cohen’s κ (Cohen, 1960) for agreement between majority-voted human annotations and LLM-as-a-Judge results (Human–LLM).",
+      "page": 11
+    },
+    {
+      "bid": "b0171",
+      "score": 7.9738,
+      "text": "To assess the reliability of LLM-judges, we compare them against human annotations. We recruit human annotators to manually evaluate answer correctness. For each dataset, we randomly sample 50 questions and collect answers from one model under all 12 prompt templates, yielding 600 answers per dataset-model pair. For ARC-Challenge, OpenbookQA, and GPQA Diamond, we evaluate Gemma-2; for NarrativeQA, MATH, and SimpleQA, we evaluate GPT-4.1-mini. We also report results on the combined set of all six subsets.",
+      "page": 5
+    },
+    {
+      "bid": "b0035",
+      "score": 7.8871,
+      "text": "tions of heuristic evaluation. When evaluated with LLM-as-a-Judge, models show far more consistent performance and stable rankings across prompts. Notably, we have conducted a comprehensive human study to verify the reliability of LLM-judges. The high consistency between LLM-judges and human annotators strongly indicates that prompt sensitivity is largely an artifact of the evaluation method rather than an inherent flaw in LLMs.",
+      "page": 2
+    }
+  ],
+  "first_answer": {
+    "instance_id": "PROMPT2025_04",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b0160",
+      "b0069"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Block b0160 directly confirms the symbolic methods and comparable results for MATH."
+  },
+  "self_check": {
+    "instance_id": "PROMPT2025_04",
+    "verdict": "warranted",
+    "confidence": 0.98,
+    "predicted_eids": [
+      "b0160",
+      "b0069"
+    ],
+    "issue_tags": [],
+    "rationale_short": "Block b0160 explicitly confirms symbolic methods and comparable MATH results to LLM-as-a-Judge.",
+    "changed": false,
+    "check_note": "The cited blocks directly support the claim's specific methods and findings for MATH."
+  },
+  "calls": [
+    {
+      "backend": "lm_studio",
+      "model": "qwen3.5-4b-mlx",
+      "response_id": "chatcmpl-on8whvc0gjqej4y870rzec",
+      "usage": {
+        "prompt_tokens": 1533,
+        "completion_tokens": 56,
+        "total_tokens": 1589
+      },
+      "raw_output": "Verdict: warranted\nConfidence: 0.95\nEvidence IDs: b0160, b0069\nIssue tags: none\nRationale: Block b0160 directly confirms the symbolic methods and comparable results for MATH."
+    },
+    {
+      "backend": "lm_studio",
+      "model": "qwen3.5-4b-mlx",
+      "response_id": "chatcmpl-wi9og9z1vbs444aitzh5l",
+      "usage": {
+        "prompt_tokens": 1668,
+        "completion_tokens": 84,
+        "total_tokens": 1752
+      },
+      "raw_output": "Verdict: warranted\nConfidence: 0.98\nEvidence IDs: b0160, b0069\nIssue tags: none\nRationale: Block b0160 explicitly confirms symbolic methods and comparable MATH results to LLM-as-a-Judge.\nChanged: no\nAudit: The cited blocks directly support the claim's specific methods and findings for MATH."
+    }
+  ]
+}

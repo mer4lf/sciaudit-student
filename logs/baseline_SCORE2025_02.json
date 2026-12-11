@@ -1,0 +1,88 @@
+{
+  "llm": {
+    "backend": "lm_studio",
+    "model": "qwen3.5-4b-mlx",
+    "response_id": "chatcmpl-nltz76ffw0oenod1pbf416",
+    "usage": {
+      "prompt_tokens": 2302,
+      "completion_tokens": 67,
+      "total_tokens": 2369
+    },
+    "raw_output": "Verdict: warranted\nConfidence: 0.95\nEvidence IDs: b0115, b0006\nIssue tags: none\nRationale: The claim is directly supported by the text stating accuracy fluctuates between 4% and 13.5% on MMLU-Pro."
+  },
+  "context_blocks": 12,
+  "retrieval": [
+    {
+      "bid": "b0112",
+      "score": 20.5083,
+      "text": "Figure 4: Accuracy ranges and Consistency Rate (shown in red) on MMLU-Pro for Choice Order Robustness Task: order of choices is changed while prompt is fixed.",
+      "page": 5
+    },
+    {
+      "bid": "b0115",
+      "score": 16.7737,
+      "text": "Table 5 (Appendix D) summarizes how model predictions and metrics are affected by changes in the order of answer choices. On the MMLU-Pro dataset, accuracy fluctuates between 4% and 13.5%, while on AGIEval, the fluctuation is between 2% and 7.5% (with up to 29.2% for Mistral 12B). Figure 4 illustrates the accuracy variance and consistency rate for the choice order robustness task on MMLU-Pro. The wide range of accuracy scores demonstrates why relying on a single number for reporting and model comparison can be misleading. For example, when comparing Llama-3.1 405B and Llama-3.1 70B on MMLU-Pro, accuracy metrics can be very similar (70.5% vs. 69.5%) or significantly different (75% vs 63%) simply by altering the order of choices. Llama-3.1 405B is more accurate and more consistent on MMLU-Pro dataset. The Choice Order Robustness experiments align",
+      "page": 5
+    },
+    {
+      "bid": "b0113",
+      "score": 15.5165,
+      "text": "accuracy varies by 1.5-10.6% on AGIEval and 1.3- 15.2% on MMLU-Pro, even when excluding the outlier prompt. Across all models, consistency is higher on AGIEval than on MMLU-Pro. This could be attributed to the greater difficulty of MMLU- Pro and the difference in the number of answer choices (up to five for AGIEval versus up to ten for MMLU-Pro). Accuracy is least sensitive on MATH, though still varies by 2-7.9%. Prediction consistency on MATH is low for all models and reaches a maximum of 69.8%. For Mistral Large 123B, the consistency rate is 69.7%, and only 60% of the data points have at least eight equivalent predictions. Table 4 (Appendix C) summarizes the accuracies and consistencies of all models on the prompt robustness task.",
+      "page": 5
+    },
+    {
+      "bid": "b0006",
+      "score": 13.126,
+      "text": "Typical evaluations of Large Language Models (LLMs) report a single metric per dataset, often representing the model’s best-case performance under carefully selected settings. Unfortunately, this approach overlooks model robustness and reliability in real-world applications. For instance, simple paraphrasing of prompts on the MMLU-Pro dataset causes accuracy fluctuations of up to 10%, while reordering answer choices in the AGIEval dataset results in accuracy differences of up to 6.1%. While some studies discuss issues with LLM robustness, there is no unified or centralized framework for evaluating the robustness of language models. To address this gap and consolidate existing research on model robustness, we present SCORE (Systematic COnsistency and Robustness Evaluation), a comprehensive framework for non-adversarial evaluation of LLMs. The SCORE framework evaluates models by repeatedly testing them on the same benchmarks in various setups to give a realistic estimate of their accuracy and consistency. We release the code1 publicly and start an LLM robustness leaderboard2 to facilitate further development and research.",
+      "page": 1
+    },
+    {
+      "bid": "b0207",
+      "score": 12.0614,
+      "text": "Table 6: Accuracy ranges and consistency rates (CR) for Non-Greedy Robustness tasks: models evaluated on five random seeds with temperature set to 0.7.",
+      "page": 10
+    },
+    {
+      "bid": "b0204",
+      "score": 11.0969,
+      "text": "Table 5: Accuracy and consistency rates (CR) for Choice Order Robustness task: order of choices is changed while prompt is fixed.",
+      "page": 10
+    },
+    {
+      "bid": "b0073",
+      "score": 10.2892,
+      "text": "Choice Order Robustness. For multiple-choice question (MCQ) datasets MMLU-Pro and AGIEval, models should choose the correct option letter as an answer, as illustrated in Figure 2. Both (Zheng et al., 2023) and (Alzahrani et al., 2024) demonstrate that even simple changes, such as altering the order of choices, can impact the accuracy of LLMs. These effects may be due to internal model instabilities, biases, or contamination of the test data. Following previous work, we evaluate models against changes in the order of choices for MCQ datasets. We swap the order of options while ensuring the correct answer always corresponds to the same position (all correct answers are A, B, etc.). Changing the order of choices does not alter the input’s semantics, so models should ideally remain robust to such minor changes. Although fixing the correct answer to a specific letter could introduce evaluation bias, it also helps identify if the model shows a preference for certain answer options.",
+      "page": 3
+    },
+    {
+      "bid": "b0104",
+      "score": 10.1925,
+      "text": "on MMLU-Pro, and 7.6% on AGIEval. It is important to note that changes in accuracy do not fully capture prediction stability, as predictions can vary without affecting the score (e.g., when the model switches from one incorrect prediction to another). There is a positive correlation between mean accuracy and consistency, but higher accuracy does not always guarantee higher consistency. For instance, two versions of Llama 70B models - 3 and 3.1 - achieve comparable consistency on the MMLU-Pro dataset (72% and 70.8%, respectively). However, Llama-3.1 70B reaches a 6.6% higher mean accuracy. In MCQ datasets, the",
+      "page": 4
+    },
+    {
+      "bid": "b0130",
+      "score": 10.0627,
+      "text": "Table 7 (Appendix F) summarizes the overall consistency rate and accuracy range for each model by averaging the consistency rates across all experiments and aggregating the accuracies (excluding outliers from the MMLU-Pro and AGIEval datasets to avoid exaggerated claims). For instance, aggregated metric for MMLU-Pro includes 24 predictions per data point (nine predictions for Prompt Robustness, ten for Choice Order Robustness, and five for Non-Greedy evaluation). Figure 5 shows that accuracy range varies significantly depending on the specific model and dataset. For example, Yi-1.5 34B has an accuracy variance of 2% on MATH but 10.5% on AGIEval. The variation in metrics can partially be attributed to differences in training data. Llama-3.1 405B is the only model with an accuracy variance below 5% across all datasets. Overall, mean accuracy and consistency are correlated. Across datasets, all models’ highest mean accuracy and consistency rate is on AGIEval. Every model’s consistency on MATH is lowest. This can be partially attributed to the nature of the task, as models must generate the entire answer for the math problem rather than providing a single-letter response, as in standard MCQs. Model size alone is not a reliable predictor of accuracy and consistency. For example, Mistral Large 123B is 75% bigger than Llama-3.1 70B, but CR on MMLU-Pro is 74% for both, and Llama- 3.1’s accuracy variance is 6.3% compared to 9.9% of Mistral Large. Similarly, Llama-3 70B is almost nine times bigger than Llama-3.1 8B, but the mean accuracy of Llama-3 on MATH is higher by 1.6%, and consistency is lower by 1.7 points. The results highlight why model comparison based on a single metric could be misleading. For example, if",
+      "page": 6
+    },
+    {
+      "bid": "b0103",
+      "score": 9.846,
+      "text": "A, B, C, D, E, F, G, H, I or J to this question. Conclude with:\\n The best answer is answer_letter where the answer_letter is a single letter from A to J.\\n{QUESTION}\". Although the prompt was not deliberately crafted or tuned to reduce accuracy, it causes a significant drop in accuracy and presents a curious phenomenon. We do not include this prompt in the further analysis to avoid making exaggerated claims. We observe no strong correlation between overall accuracy and the spread of accuracy. Both Mistral models show a variation of 2.3-3.2% on the MATH dataset, yet their mean accuracy improves significantly from 40.7% for Mistral 12B to 70.9% for Mistral Large 123B. Moreover, models exhibit varying accuracy ranges across different datasets. For example, Yi-1.5 34B accuracy by 2% on MATH varies, 4.2%",
+      "page": 4
+    },
+    {
+      "bid": "b0201",
+      "score": 9.0875,
+      "text": "Table 4: Accuracy ranges and consistency rates (CR) on Prompt Robustness task: the evaluation is conducted using 10 prompts, while keeping the context fixed.",
+      "page": 9
+    },
+    {
+      "bid": "b0028",
+      "score": 8.7276,
+      "text": "PromptBench (Zhu et al., 2023a,b) focuses on adversarial robustness by providing tools to evaluate models on adversarial prompts — deliberate inputs designed to break their predictions. Although effective, these adversarial attacks could be unrealistic and considerably change the semantics of input samples. PromptBench evaluates models’ worst-case performance by estimating how much accuracy degrades under various attacks.",
+      "page": 2
+    }
+  ]
+}
